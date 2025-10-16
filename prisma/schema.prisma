@@ -1,0 +1,293 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(uuid())
+  email         String    @unique
+  username      String?   @unique
+  avatarUrl     String?
+  role          UserRole  @default(USER)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  
+  deals         Deal[]
+  comments      Comment[]
+  bookmarks     Bookmark[]
+  reports       Report[]
+  alerts        Alert[]
+  notifications Notification[]
+  profile       UserProfile?
+  
+  @@map("users")
+}
+
+model UserProfile {
+  id           String   @id @db.Uuid
+  userId       String   @unique
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  displayName  String?
+  avatarUrl    String?
+  bio          String?
+  location     String?
+  website      String?
+  twitter      String?
+  github       String?
+  linkedin     String?
+  karma        Int      @default(0)
+  karmaLogs    KarmaLog[]
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  
+  @@map("user_profiles")
+}
+
+model Category {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  nameAr      String?
+  slug        String   @unique
+  icon        String?
+  createdAt   DateTime @default(now())
+  
+  deals       Deal[]
+  
+  @@map("categories")
+}
+
+model Merchant {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  slug        String   @unique
+  domain      String   @unique
+  logoUrl     String?
+  website     String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  deals       Deal[]
+  
+  @@index([domain])
+  @@map("merchants")
+}
+
+model Deal {
+  id            String      @id @default(cuid())
+  title         String
+  description   String
+  link          String      // renamed from url
+  priceMAD      Int         // renamed from price, now Int (MAD centimes)
+  originalMAD   Int?        // renamed from originalPrice
+  couponCode    String?
+  tags          String[]    @default([])
+  isLocal       Boolean     @default(false)
+  city          String?
+  temperature   Int         @default(0)
+  hotScore      Float       @default(0)
+  votesCount    Int         @default(0)
+  lastVotedAt   DateTime?
+  status        DealStatus  @default(PENDING)
+  
+  categoryId    String
+  category      Category    @relation(fields: [categoryId], references: [id])
+  
+  merchantId    String?
+  merchant      Merchant?   @relation(fields: [merchantId], references: [id])
+  
+  userId        String
+  user          User        @relation(fields: [userId], references: [id])
+  
+  comments      Comment[]
+  bookmarks     Bookmark[]
+  reports       Report[]
+  images        DealImage[]
+  
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  expiresAt     DateTime?
+  
+  @@index([temperature])
+  @@index([categoryId])
+  @@index([merchantId])
+  @@index([userId])
+  @@index([status])
+  @@index([createdAt])
+  @@index([isLocal])
+  @@map("deals")
+}
+
+model DealImage {
+  id        String   @id @default(uuid())
+  url       String
+  order     Int      @default(0)
+  
+  dealId    String
+  deal      Deal     @relation(fields: [dealId], references: [id], onDelete: Cascade)
+  
+  createdAt DateTime @default(now())
+  
+  @@index([dealId])
+  @@map("deal_images")
+}
+
+
+model Comment {
+  id        String        @id @default(cuid())
+  body      String
+  score     Int           @default(0)
+  status    CommentStatus @default(OK)
+  
+  dealId    String
+  deal      Deal          @relation(fields: [dealId], references: [id], onDelete: Cascade)
+  
+  userId    String
+  user      User          @relation(fields: [userId], references: [id])
+  
+  parentId  String?
+  parent    Comment?      @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies   Comment[]     @relation("CommentReplies")
+  reports   Report[]
+  
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  
+  @@index([dealId])
+  @@index([userId])
+  @@index([parentId])
+  @@index([status])
+  @@map("comments")
+}
+
+model Alert {
+  id            String           @id @default(uuid())
+  name          String
+  query         String           // Search query/keywords
+  isActive      Boolean          @default(true)
+  
+  // Timestamps
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  lastRunAt     DateTime?
+  
+  userId        String
+  user          User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  notifications Notification[]
+  
+  @@index([userId])
+  @@index([isActive])
+  @@index([lastRunAt])
+  @@map("alerts")
+}
+
+
+model KarmaLog {
+  id            String   @id @default(cuid())
+  userId        String
+  user          UserProfile @relation(fields: [userId], references: [userId], onDelete: Cascade)
+  amount        Int
+  reason        String
+  previousKarma Int
+  newKarma      Int
+  createdAt     DateTime @default(now())
+  
+  @@index([userId])
+  @@index([createdAt])
+  @@map("karma_logs")
+}
+
+model Notification {
+  id        String              @id @default(uuid())
+  type      NotificationType    @default(ALERT)
+  title     String
+  content   String
+  read      Boolean             @default(false)
+  
+  userId    String
+  user      User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  alertId   String?
+  alert     Alert?              @relation(fields: [alertId], references: [id], onDelete: Cascade)
+  
+  createdAt DateTime            @default(now())
+  
+  @@index([userId, read])
+  @@index([createdAt])
+  @@map("notifications")
+}
+
+enum UserRole {
+  USER
+  MODERATOR
+  ADMIN
+}
+
+enum DealStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  EXPIRED
+}
+
+
+enum CommentStatus {
+  OK
+  FLAGGED
+  REMOVED
+}
+
+
+enum NotificationType {
+  ALERT
+  SYSTEM
+}
+
+model Bookmark {
+  id        String   @id @default(cuid())
+  
+  dealId    String
+  deal      Deal     @relation(fields: [dealId], references: [id], onDelete: Cascade)
+  
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  
+  createdAt DateTime @default(now())
+  
+  @@unique([dealId, userId])
+  @@index([userId])
+  @@index([dealId])
+  @@map("bookmarks")
+}
+
+model Report {
+  id        String      @id @default(cuid())
+  reason    String
+  status    ReportStatus @default(OPEN)
+  
+  dealId    String?
+  deal      Deal?       @relation(fields: [dealId], references: [id], onDelete: Cascade)
+  
+  commentId String?
+  comment   Comment?    @relation(fields: [commentId], references: [id], onDelete: Cascade)
+  
+  userId    String?
+  user      User?       @relation(fields: [userId], references: [id])
+  
+  createdAt DateTime    @default(now())
+  
+  @@index([dealId])
+  @@index([commentId])
+  @@index([userId])
+  @@index([status])
+  @@map("reports")
+}
+
+enum ReportStatus {
+  OPEN
+  RESOLVED
+}

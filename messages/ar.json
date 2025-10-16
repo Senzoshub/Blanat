@@ -1,0 +1,103 @@
+{
+  "nav": {
+    "home": "الرئيسية",
+    "deals": "العروض",
+    "hot": "🔥 ساخن",
+    "new": "✨ جديد",
+    "submit": "نشر",
+    "login": "تسجيل الدخول",
+    "signup": "إنشاء حساب",
+    "profile": "الملف الشخصي",
+    "logout": "تسجيل الخروج"
+  },
+  "deal": {
+    "hot": "ساخن",
+    "new": "جديد",
+    "expired": "منتهي",
+    "pending": "قيد الانتظار",
+    "approved": "معتمد",
+    "rejected": "مرفوض",
+    "submit": "نشر عرض",
+    "title": "العنوان",
+    "description": "الوصف",
+    "url": "رابط العرض",
+    "price": "السعر",
+    "originalPrice": "السعر الأصلي",
+    "couponCode": "كود الخصم",
+    "category": "الفئة",
+    "merchant": "المتجر",
+    "expiresAt": "ينتهي في",
+    "discount": "الخصم",
+    "free": "مجاني",
+    "shipping": "التوصيل",
+    "local": "محلي",
+    "online": "عبر الإنترنت",
+    "viewDeal": "عرض التفاصيل",
+    "getCode": "الحصول على الرمز",
+    "goDeal": "الذهاب للعرض"
+  },
+  "filters": {
+    "title": "تصفية",
+    "category": "الفئة",
+    "allCategories": "كل الفئات",
+    "merchant": "المتجر",
+    "allMerchants": "كل المتاجر",
+    "dealType": "نوع العرض",
+    "all": "الكل",
+    "localOnly": "محلي فقط",
+    "onlineOnly": "إلكتروني فقط",
+    "priceRange": "نطاق السعر",
+    "minPrice": "الحد الأدنى",
+    "maxPrice": "الحد الأقصى",
+    "apply": "تطبيق",
+    "reset": "إعادة تعيين",
+    "sortBy": "ترتيب حسب",
+    "hottest": "الأكثر سخونة",
+    "newest": "الأحدث",
+    "priceAsc": "السعر تصاعدي",
+    "priceDesc": "السعر تنازلي"
+  },
+  "temperature": {
+    "cold": "بارد",
+    "warm": "دافئ",
+    "hot": "ساخن",
+    "fire": "ملتهب",
+    "votes": "{count} أصوات"
+  },
+  "pagination": {
+    "previous": "السابق",
+    "next": "التالي",
+    "showing": "عرض {start} إلى {end} من {total}",
+    "loadMore": "تحميل المزيد",
+    "noMore": "لا مزيد من العروض"
+  },
+  "actions": {
+    "vote": "تصويت",
+    "upvote": "إيجابي",
+    "downvote": "سلبي",
+    "comment": "تعليق",
+    "comments": "{count} تعليقات",
+    "share": "مشاركة",
+    "report": "إبلاغ",
+    "save": "حفظ"
+  },
+  "search": {
+    "placeholder": "البحث عن عروض...",
+    "noResults": "لا توجد نتائج",
+    "searching": "جاري البحث..."
+  },
+  "auth": {
+    "welcomeBack": "مرحبا بعودتك",
+    "createAccount": "إنشاء حساب",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "username": "اسم المستخدم"
+  },
+  "errors": {
+    "loadFailed": "فشل تحميل العروض",
+    "tryAgain": "حاول مرة أخرى",
+    "notFound": "العرض غير موجود",
+    "unauthorized": "غير مصرح"
+  }
+}
+

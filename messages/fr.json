@@ -1,0 +1,103 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "deals": "Bons plans",
+    "hot": "🔥 Chaud",
+    "new": "✨ Nouveau",
+    "submit": "Publier",
+    "login": "Connexion",
+    "signup": "Inscription",
+    "profile": "Profil",
+    "logout": "Déconnexion"
+  },
+  "deal": {
+    "hot": "Chaud",
+    "new": "Nouveau",
+    "expired": "Expiré",
+    "pending": "En attente",
+    "approved": "Approuvé",
+    "rejected": "Rejeté",
+    "submit": "Publier un bon plan",
+    "title": "Titre",
+    "description": "Description",
+    "url": "URL du deal",
+    "price": "Prix",
+    "originalPrice": "Prix original",
+    "couponCode": "Code promo",
+    "category": "Catégorie",
+    "merchant": "Marchand",
+    "expiresAt": "Expire le",
+    "discount": "Réduction",
+    "free": "Gratuit",
+    "shipping": "Livraison",
+    "local": "Local",
+    "online": "En ligne",
+    "viewDeal": "Voir le bon plan",
+    "getCode": "Obtenir le code",
+    "goDeal": "Aller au bon plan"
+  },
+  "filters": {
+    "title": "Filtres",
+    "category": "Catégorie",
+    "allCategories": "Toutes les catégories",
+    "merchant": "Marchand",
+    "allMerchants": "Tous les marchands",
+    "dealType": "Type de deal",
+    "all": "Tous",
+    "localOnly": "Local uniquement",
+    "onlineOnly": "En ligne uniquement",
+    "priceRange": "Fourchette de prix",
+    "minPrice": "Prix minimum",
+    "maxPrice": "Prix maximum",
+    "apply": "Appliquer",
+    "reset": "Réinitialiser",
+    "sortBy": "Trier par",
+    "hottest": "Plus chauds",
+    "newest": "Plus récents",
+    "priceAsc": "Prix croissant",
+    "priceDesc": "Prix décroissant"
+  },
+  "temperature": {
+    "cold": "Froid",
+    "warm": "Tiède",
+    "hot": "Chaud",
+    "fire": "En feu",
+    "votes": "{count} votes"
+  },
+  "pagination": {
+    "previous": "Précédent",
+    "next": "Suivant",
+    "showing": "Affichage de {start} à {end} sur {total}",
+    "loadMore": "Charger plus",
+    "noMore": "Plus de deals"
+  },
+  "actions": {
+    "vote": "Voter",
+    "upvote": "Pour",
+    "downvote": "Contre",
+    "comment": "Commenter",
+    "comments": "{count} commentaires",
+    "share": "Partager",
+    "report": "Signaler",
+    "save": "Sauvegarder"
+  },
+  "search": {
+    "placeholder": "Rechercher des bons plans...",
+    "noResults": "Aucun résultat trouvé",
+    "searching": "Recherche en cours..."
+  },
+  "auth": {
+    "welcomeBack": "Bon retour",
+    "createAccount": "Créer un compte",
+    "email": "Email",
+    "password": "Mot de passe",
+    "username": "Nom d'utilisateur"
+  },
+  "errors": {
+    "loadFailed": "Échec du chargement des deals",
+    "tryAgain": "Réessayer",
+    "notFound": "Deal non trouvé",
+    "unauthorized": "Non autorisé"
+  }
+}
+

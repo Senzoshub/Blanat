@@ -1,0 +1,16 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://morocco-deals.com/sitemap.xml
+
+# Disallow admin and API routes
+Disallow: /admin/
+Disallow: /api/
+Disallow: /auth/
+
+# Allow specific API endpoints for SEO
+Allow: /api/og/
+
+# Crawl delay
+Crawl-delay: 1
